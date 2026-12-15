@@ -22,8 +22,18 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./css/style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
     <script defer src="./js/data.js"></script>
+    <script defer src="./js/i18n.js"></script>
     <script defer src="./js/app.js"></script>
+    <script type="module" src="./js/dragon3d.js"></script>
   </head>
   <body>
     <a href="#main-content" class="skip-link">跳至主要內容</a>
@@ -31,17 +41,18 @@
     <!-- Top Navigation Bar (Strict 3-Zone Contract) -->
     <header class="site-header">
       <div class="container header-inner">
-        <a href="#top" class="brand-wordmark">全球龍族博物圖鑑</a>
+        <a href="#top" class="brand-wordmark" data-i18n="brandWordmark">全球龍族博物圖鑑</a>
 
         <nav class="primary-nav" aria-label="主導覽列">
-          <a href="#catalog" class="nav-link">物種圖鑑</a>
-          <a href="#taxonomy" class="nav-link">分類資料夾</a>
-          <a href="#comparison" class="nav-link">形態對比</a>
-          <a href="#archive-info" class="nav-link">部署說明</a>
+          <a href="#catalog" class="nav-link" data-i18n="navCatalog">物種圖鑑</a>
+          <a href="#dragon-3d-studio" class="nav-link" data-i18n="nav3D">3D 龍族館</a>
+          <a href="#comparison" class="nav-link" data-i18n="navComparison">形態對比</a>
+          <a href="#dragon-arena" class="nav-link" data-i18n="navArena">御龍與獵食</a>
+          <a href="#archive-info" class="nav-link" data-i18n="navDeploy">部署說明</a>
         </nav>
 
         <div class="header-actions">
-          <button type="button" id="random-specimen-btn" class="btn-primary">
+          <button type="button" id="random-specimen-btn" class="btn-primary" data-i18n="randomBtn">
             隨機調閱
           </button>
           <button
@@ -63,10 +74,12 @@
 
       <div id="mobile-nav-drawer" class="mobile-nav-drawer" hidden>
         <nav class="container mobile-nav-list" aria-label="行動版導覽列">
-          <a href="#catalog" class="mobile-nav-link">物種圖鑑</a>
-          <a href="#taxonomy" class="mobile-nav-link">分類資料夾</a>
-          <a href="#comparison" class="mobile-nav-link">形態對比</a>
-          <a href="#archive-info" class="mobile-nav-link">部署說明</a>
+          <a href="#catalog" class="mobile-nav-link" data-i18n="navCatalog">物種圖鑑</a>
+          <a href="#dragon-3d-studio" class="mobile-nav-link" data-i18n="nav3D">3D 龍族館</a>
+          <a href="#taxonomy" class="mobile-nav-link" data-i18n="navTaxonomy">分類資料夾</a>
+          <a href="#comparison" class="mobile-nav-link" data-i18n="navComparison">形態對比</a>
+          <a href="#dragon-arena" class="mobile-nav-link" data-i18n="navArena">御龍與獵食</a>
+          <a href="#archive-info" class="mobile-nav-link" data-i18n="navDeploy">部署說明</a>
         </nav>
       </div>
     </header>
@@ -75,22 +88,33 @@
       <!-- Hero Exhibition Section -->
       <section id="top" class="hero-section">
         <div class="container">
+          <div class="hero-top-utility">
+            <p class="editorial-kicker">
+              <span data-i18n="heroKicker1">自然史比較神話學典藏</span>
+              <span aria-hidden="true">·</span>
+              <span data-i18n="heroKicker2">六大分類亞門</span>
+              <span aria-hidden="true">·</span>
+              <span data-i18n="heroKicker3">純靜態單頁檔案庫</span>
+            </p>
+            <div class="lang-switch-group" role="group" aria-label="語言切換 / Chọn ngôn ngữ">
+              <button type="button" class="lang-btn js-lang-btn is-active" data-lang="zh" aria-pressed="true">繁體中文</button>
+              <button type="button" class="lang-btn js-lang-btn" data-lang="vi" aria-pressed="false">Tiếng Việt</button>
+            </div>
+          </div>
+
           <div class="hero-grid">
             <div class="hero-copy">
-              <p class="editorial-kicker">
-                <span>自然史比較神話學典藏</span>
-                <span aria-hidden="true">·</span>
-                <span>六大分類亞門</span>
-                <span aria-hidden="true">·</span>
-                <span>純靜態單頁檔案庫</span>
-              </p>
-              <h1 class="hero-title">全球龍族形態與神話學資料庫</h1>
-              <p class="hero-lead">
+              <h1 class="hero-title" data-i18n="heroTitle">全球龍族形態與神話學資料庫</h1>
+              <p class="hero-lead" data-i18n="heroLead">
                 系統化收錄東亞、歐洲、北歐、中美洲與地中海流域的龍類標本檔案。從四足無翼的東方應龍到雙足飛龍與深海巨蟒，完整記錄其骨骼結構、棲息生態域、吐息機制與歷史文獻出處。
               </p>
               <div class="hero-cta-row">
-                <a href="#catalog" class="btn-primary">瀏覽全部館藏</a>
-                <a href="#taxonomy" class="btn-secondary">檢視圖片資料夾</a>
+                <a href="#catalog" class="btn-primary" data-i18n="heroExploreBtn">瀏覽全部館藏</a>
+                <a href="#dragon-3d-studio" class="btn-secondary" data-i18n="hero3dBtn">進入 3D 龍族館</a>
+                <a href="#taxonomy" class="btn-secondary" data-i18n="heroFoldersBtn">檢視圖片資料夾</a>
+                <button type="button" id="hero-motion-toggle" class="btn-secondary motion-toggle-btn is-active" aria-pressed="true">
+                  動態模式：開啟
+                </button>
               </div>
             </div>
 
@@ -98,13 +122,14 @@
               <div class="hero-plate-image-wrap">
                 <img
                   src="./images/eastern-lung/chinese-lung.jpg"
-                  alt="圖版 I：中華應龍與青龍於喀斯特雲霧峰林間盤旋的自然史手繪圖鑑"
+                  alt="中華應龍與青龍於喀斯特雲霧峰林間盤旋的實景攝影紀錄"
                   referrerpolicy="no-referrer"
                   class="hero-plate-img"
                 />
+                <div class="ambient-mist-layer" aria-hidden="true"></div>
               </div>
               <figcaption class="plate-caption">
-                <span>圖版 I · 中華應龍（Draco orientalis）</span>
+                <span data-i18n="heroCaptionTitle">實景典藏 I · 中華應龍（Draco orientalis）</span>
                 <span class="caption-path">images/eastern-lung/chinese-lung.jpg</span>
               </figcaption>
             </figure>
@@ -113,19 +138,19 @@
           <!-- 4-Column Operational Utility Strip -->
           <dl class="utility-ribbon" aria-label="資料庫館藏統計">
             <div class="utility-cell">
-              <dt>收錄標本數</dt>
-              <dd class="tabular-nums" id="stat-total-species">12 種</dd>
+              <dt data-i18n="statTotalLabel">收錄標本數</dt>
+              <dd class="tabular-nums" id="stat-total-species" data-i18n="statTotalVal">12 種</dd>
             </div>
             <div class="utility-cell">
-              <dt>圖片分類資料夾</dt>
-              <dd class="tabular-nums">6 個資料夾</dd>
+              <dt data-i18n="statFolderLabel">圖片分類資料夾</dt>
+              <dd class="tabular-nums" data-i18n="statFolderVal">6 個資料夾</dd>
             </div>
             <div class="utility-cell">
-              <dt>涵蓋文化地理</dt>
-              <dd class="tabular-nums">5 大洲</dd>
+              <dt data-i18n="statRegionLabel">涵蓋文化地理</dt>
+              <dd class="tabular-nums" data-i18n="statRegionVal">5 大洲</dd>
             </div>
             <div class="utility-cell">
-              <dt>我的書籤收藏</dt>
+              <dt data-i18n="statBookmarkLabel">我的書籤收藏</dt>
               <dd class="tabular-nums" id="stat-bookmark-count">0 筆</dd>
             </div>
           </dl>
@@ -137,10 +162,10 @@
         <div class="container">
           <div class="section-header-row">
             <div>
-              <p class="section-index">01. 物種典藏目錄</p>
-              <h2 class="section-title">全球龍族檢索系統</h2>
+              <p class="section-index" data-i18n="sec1Idx">01. 物種典藏目錄</p>
+              <h2 class="section-title" data-i18n="sec1Title">全球龍族檢索系統</h2>
             </div>
-            <p class="section-summary">
+            <p class="section-summary" data-i18n="sec1Summary">
               依亞門分類、肢體構造或關鍵字即時篩選館藏，點擊任一標本開啟完整考據檔案。
             </p>
           </div>
@@ -165,24 +190,24 @@
 
               <div class="filter-selects">
                 <div class="select-group">
-                  <label for="anatomy-select" class="select-label">肢體構型</label>
+                  <label for="anatomy-select" class="select-label" data-i18n="anatomyLabel">肢體構型</label>
                   <select id="anatomy-select" class="control-select">
-                    <option value="all">全部構型</option>
-                    <option value="四足無翼">四足無翼</option>
-                    <option value="四足雙翼">四足雙翼</option>
-                    <option value="雙足雙翼">雙足雙翼</option>
-                    <option value="無足蛇形">無足蛇形</option>
-                    <option value="多頭雙足／四足">多頭型</option>
+                    <option value="all" data-i18n="anatomyAll">全部構型</option>
+                    <option value="四足無翼" data-i18n="anatomy4Limb0Wing">四足無翼</option>
+                    <option value="四足雙翼" data-i18n="anatomy4Limb2Wing">四足雙翼</option>
+                    <option value="雙足雙翼" data-i18n="anatomy2Limb2Wing">雙足雙翼</option>
+                    <option value="無足蛇形" data-i18n="anatomy0Limb">無足蛇形</option>
+                    <option value="多頭雙足／四足" data-i18n="anatomyMulti">多頭型</option>
                   </select>
                 </div>
 
                 <div class="select-group">
-                  <label for="sort-select" class="select-label">排序方式</label>
+                  <label for="sort-select" class="select-label" data-i18n="sortLabel">排序方式</label>
                   <select id="sort-select" class="control-select">
-                    <option value="id-asc">編目編號（預設）</option>
-                    <option value="length-desc">體長規模（由大至小）</option>
-                    <option value="wingspan-desc">翼展寬度（由大至小）</option>
-                    <option value="era-asc">文獻紀年（由古至今）</option>
+                    <option value="id-asc" data-i18n="sortIdAsc">編目編號（預設）</option>
+                    <option value="length-desc" data-i18n="sortLengthDesc">體長規模（由大至小）</option>
+                    <option value="wingspan-desc" data-i18n="sortWingspanDesc">翼展寬度（由大至小）</option>
+                    <option value="era-asc" data-i18n="sortEraAsc">文獻紀年（由古至今）</option>
                   </select>
                 </div>
 
@@ -192,6 +217,7 @@
                     id="view-grid-btn"
                     class="view-toggle-btn is-active"
                     aria-pressed="true"
+                    data-i18n="viewGrid"
                   >
                     圖鑑格狀
                   </button>
@@ -200,6 +226,7 @@
                     id="view-table-btn"
                     class="view-toggle-btn"
                     aria-pressed="false"
+                    data-i18n="viewTable"
                   >
                     標本索引表
                   </button>
@@ -209,37 +236,42 @@
 
             <!-- Category Segmented Tabs -->
             <div class="category-bar" role="tablist" aria-label="龍族亞門分類篩選">
-              <button type="button" class="category-tab is-active" data-category="all" role="tab" aria-selected="true">
+              <button type="button" class="category-tab is-active" data-category="all" data-i18n="tabAll" role="tab" aria-selected="true">
                 全部物種 (12)
               </button>
-              <button type="button" class="category-tab" data-category="eastern-lung" role="tab" aria-selected="false">
+              <button type="button" class="category-tab" data-category="eastern-lung" data-i18n="tabEastern" role="tab" aria-selected="false">
                 東方神龍 (2)
               </button>
-              <button type="button" class="category-tab" data-category="western-wyrm" role="tab" aria-selected="false">
+              <button type="button" class="category-tab" data-category="western-wyrm" data-i18n="tabWestern" role="tab" aria-selected="false">
                 西方巨龍 (3)
               </button>
-              <button type="button" class="category-tab" data-category="wyvern" role="tab" aria-selected="false">
+              <button type="button" class="category-tab" data-category="wyvern" data-i18n="tabWyvern" role="tab" aria-selected="false">
                 雙足飛龍 (2)
               </button>
-              <button type="button" class="category-tab" data-category="sea-serpent" role="tab" aria-selected="false">
+              <button type="button" class="category-tab" data-category="sea-serpent" data-i18n="tabSea" role="tab" aria-selected="false">
                 海龍與蛇龍 (2)
               </button>
-              <button type="button" class="category-tab" data-category="feathered-serpent" role="tab" aria-selected="false">
+              <button type="button" class="category-tab" data-category="feathered-serpent" data-i18n="tabFeathered" role="tab" aria-selected="false">
                 羽蛇神龍 (1)
               </button>
-              <button type="button" class="category-tab" data-category="hydra" role="tab" aria-selected="false">
+              <button type="button" class="category-tab" data-category="hydra" data-i18n="tabHydra" role="tab" aria-selected="false">
                 多頭與無足巨蟒 (2)
               </button>
               <button type="button" class="category-tab" data-category="bookmarked" role="tab" aria-selected="false">
-                已收藏書籤 (<span id="tab-bookmark-count">0</span>)
+                <span data-i18n="tabBookmarkPrefix">已收藏書籤</span> (<span id="tab-bookmark-count">0</span>)
               </button>
             </div>
 
             <div class="results-meta-bar">
               <span id="results-count-text" class="tabular-nums">顯示 12 / 12 筆館藏檔案</span>
-              <button type="button" id="reset-filters-btn" class="text-action-btn" hidden>
-                重設所有篩選條件
-              </button>
+              <div class="results-meta-actions">
+                <button type="button" id="toolbar-motion-toggle" class="text-action-btn motion-toggle-btn is-active" aria-pressed="true">
+                  動態模式：開啟
+                </button>
+                <button type="button" id="reset-filters-btn" class="text-action-btn" data-i18n="resetFilters" hidden>
+                  重設所有篩選條件
+                </button>
+              </div>
             </div>
           </div>
 
@@ -251,14 +283,14 @@
             <table class="catalog-table">
               <thead>
                 <tr>
-                  <th scope="col">館藏編號</th>
-                  <th scope="col">物種名稱與學名</th>
-                  <th scope="col">分類資料夾</th>
-                  <th scope="col">起源地區</th>
-                  <th scope="col">肢體構型</th>
-                  <th scope="col" class="num-col">平均體長</th>
-                  <th scope="col" class="num-col">首見紀年</th>
-                  <th scope="col">操作</th>
+                  <th scope="col" data-i18n="thId">館藏編號</th>
+                  <th scope="col" data-i18n="thName">物種名稱與學名</th>
+                  <th scope="col" data-i18n="thFolder">分類資料夾</th>
+                  <th scope="col" data-i18n="thOrigin">起源地區</th>
+                  <th scope="col" data-i18n="thAnatomy">肢體構型</th>
+                  <th scope="col" class="num-col" data-i18n="thLength">平均體長</th>
+                  <th scope="col" class="num-col" data-i18n="thEra">首見紀年</th>
+                  <th scope="col" data-i18n="thAction">操作</th>
                 </tr>
               </thead>
               <tbody id="catalog-table-body"></tbody>
@@ -267,9 +299,9 @@
 
           <!-- Empty State -->
           <div id="empty-state" class="empty-state" hidden>
-            <p class="empty-title">查無符合條件的龍族標本</p>
-            <p class="empty-desc">請嘗試調整關鍵字、切換亞門分類標籤，或重設篩選條件以檢視完整館藏。</p>
-            <button type="button" id="empty-reset-btn" class="btn-secondary">顯示全部物種</button>
+            <p class="empty-title" data-i18n="emptyTitle">查無符合條件的龍族標本</p>
+            <p class="empty-desc" data-i18n="emptyDesc">請嘗試調整關鍵字、切換亞門分類標籤，或重設篩選條件以檢視完整館藏。</p>
+            <button type="button" id="empty-reset-btn" class="btn-secondary" data-i18n="emptyReset">顯示全部物種</button>
           </div>
         </div>
       </section>
@@ -279,11 +311,11 @@
         <div class="container">
           <div class="section-header-row">
             <div>
-              <p class="section-index">02. 圖像資料夾架構與分類學</p>
-              <h2 class="section-title">分類資料夾索引</h2>
+              <p class="section-index" data-i18n="sec2Idx">02. 圖像資料夾架構與分類學</p>
+              <h2 class="section-title" data-i18n="sec2Title">分類資料夾索引</h2>
             </div>
-            <p class="section-summary">
-              所有蒐集與繪製的龍類圖版皆依形態亞門整理至獨立本地資料夾，點擊分類卡片可直接篩選對應物種。
+            <p class="section-summary" data-i18n="sec2Summary">
+              所有蒐集與拍攝的龍類實景皆依形態亞門整理至獨立本地資料夾，點擊分類卡片可直接篩選對應物種。
             </p>
           </div>
 
@@ -291,25 +323,263 @@
         </div>
       </section>
 
-      <!-- Comparative Morphology Section -->
-      <section id="comparison" class="section-block">
+      <!-- Interactive 3D Dragon Morphology & Flight Studio -->
+      <section id="dragon-3d-studio" class="section-block">
         <div class="container">
           <div class="section-header-row">
             <div>
-              <p class="section-index">03. 跨物種形態對比</p>
-              <h2 class="section-title">體型與構造比較實驗室</h2>
+              <p class="section-index" data-i18n="sec3dIdx">03. 互動式 3D 立體模型館</p>
+              <h2 class="section-title" data-i18n="sec3dTitle">即時 3D 龍族形態解剖與動態展廳</h2>
             </div>
-            <p class="section-summary">
+            <p class="section-summary" data-i18n="sec3dSummary">
+              運用 WebGL 即時建構 12 種龍族的立體多關節結構。拖曳畫面可 360° 旋轉觀察，並可拉動解剖分解滑桿、切換騎乘視角、施放 3D 龍息與拋擲肉食互動。
+            </p>
+          </div>
+
+          <div class="studio-3d-frame" id="studio-3d-frame" tabindex="0" aria-label="3D 龍族互動展廳視窗">
+            <!-- Isolated empty mount container for WebGLRenderer -->
+            <div id="dragon-3d-mount" class="studio-3d-mount"></div>
+
+            <!-- Minimal Top-Left Spec Badge (Zero side occlusion, zero pulsing dots) -->
+            <div class="studio-3d-badge" id="studio-3d-badge">
+              <div class="studio-3d-badge-meta">
+                <span id="studio-3d-id" class="tabular-nums">SPEC-001</span>
+                <span aria-hidden="true">·</span>
+                <span id="studio-3d-anatomy">4 足 / 0 翼</span>
+              </div>
+              <h3 id="studio-3d-title" class="studio-3d-title">中華應龍／青龍</h3>
+              <p id="studio-3d-latin" class="studio-3d-latin">Draco orientalis</p>
+              <p id="studio-3d-telemetry" class="studio-3d-telemetry tabular-nums">SPD 0 · ALT 2.0m · PREY 0</p>
+              <p class="studio-3d-hint" data-i18n="studioHint">W/A/S/D 前進轉向 · Q/E 升降 · Shift 衝刺 · Space 龍息 · 拖曳旋轉鏡頭</p>
+            </div>
+
+            <!-- Collapsible Bottom Control Dock -->
+            <div class="studio-3d-dock-wrap" id="studio-3d-dock-wrap">
+              <button
+                type="button"
+                id="studio-3d-collapse-btn"
+                class="studio-3d-collapse-btn"
+                aria-expanded="true"
+                aria-controls="studio-3d-dock"
+                data-i18n="studioCollapse"
+              >
+                ▾ 收起 3D 控制列
+              </button>
+
+              <div class="studio-3d-dock" id="studio-3d-dock">
+                <div class="dock-row dock-row-primary">
+                  <div class="dock-field dock-species-field">
+                    <label for="studio-3d-species" class="dock-label" data-i18n="studioSpeciesLabel">3D 標本選擇</label>
+                    <select id="studio-3d-species" class="dock-select"></select>
+                  </div>
+
+                  <div class="dock-field dock-slider-field">
+                    <div class="dock-label-line">
+                      <label for="studio-3d-explode" class="dock-label" data-i18n="studioExplodeLabel">形態解剖分解</label>
+                      <span id="studio-3d-explode-val" class="dock-val tabular-nums">0%</span>
+                    </div>
+                    <input
+                      type="range"
+                      id="studio-3d-explode"
+                      class="dock-slider"
+                      min="0"
+                      max="100"
+                      value="0"
+                    />
+                  </div>
+
+                  <div class="dock-btn-group" role="group" aria-label="3D 動作與生態互動">
+                    <button type="button" class="dock-btn dock-btn-pilot" id="studio-3d-pilot-btn" aria-pressed="false" data-i18n="studioPilotOff">自主操控：開啟</button>
+                    <button type="button" class="dock-btn js-3d-action is-active" data-action="idle" data-i18n="studioActionIdle">盤旋待機</button>
+                    <button type="button" class="dock-btn js-3d-action" data-action="dive" data-i18n="studioActionDive">展翼衝刺</button>
+                    <button type="button" class="dock-btn dock-btn-accent" id="studio-3d-breath-btn" data-i18n="studioActionBreath">3D 龍息</button>
+                    <button type="button" class="dock-btn dock-btn-accent" id="studio-3d-feed-btn" data-i18n="studioActionFeed">拋肉獵食</button>
+                  </div>
+                </div>
+
+                <div class="dock-row dock-row-pilot" role="group" aria-label="3D 飛翔方向操控鍵">
+                  <div class="dock-btn-group">
+                    <button type="button" class="dock-btn dock-btn-sm js-3d-fly" data-fly="forward" data-i18n="studioCtrlFwd">前進 ↑</button>
+                    <button type="button" class="dock-btn dock-btn-sm js-3d-fly" data-fly="left" data-i18n="studioCtrlLeft">← 左轉</button>
+                    <button type="button" class="dock-btn dock-btn-sm js-3d-fly" data-fly="right" data-i18n="studioCtrlRight">右轉 →</button>
+                    <button type="button" class="dock-btn dock-btn-sm js-3d-fly" data-fly="backward" data-i18n="studioCtrlBack">減速 ↓</button>
+                    <button type="button" class="dock-btn dock-btn-sm js-3d-fly" data-fly="up" data-i18n="studioCtrlUp">爬升 (E)</button>
+                    <button type="button" class="dock-btn dock-btn-sm js-3d-fly" data-fly="down" data-i18n="studioCtrlDown">降落 (Q)</button>
+                    <button type="button" class="dock-btn dock-btn-sm dock-btn-accent js-3d-fly" data-fly="boost" data-i18n="studioCtrlBoost">衝刺 (Shift)</button>
+                    <button type="button" class="dock-btn dock-btn-sm" id="studio-3d-reset-btn" data-i18n="studioResetPos">歸位中心</button>
+                  </div>
+                </div>
+
+                <div class="dock-row dock-row-secondary">
+                  <div class="dock-btn-group" role="group" aria-label="攝影機預設視角">
+                    <button type="button" class="dock-btn dock-btn-sm js-3d-cam is-active" data-cam="overview" data-i18n="studioCamOverview">全景</button>
+                    <button type="button" class="dock-btn dock-btn-sm js-3d-cam" data-cam="head" data-i18n="studioCamHead">頭部特寫</button>
+                    <button type="button" class="dock-btn dock-btn-sm js-3d-cam" data-cam="top" data-i18n="studioCamTop">俯視翼展</button>
+                    <button type="button" class="dock-btn dock-btn-sm js-3d-cam" data-cam="side" data-i18n="studioCamSide">側面解剖</button>
+                    <button type="button" class="dock-btn dock-btn-sm js-3d-cam" data-cam="rider" data-i18n="studioCamRider">騎乘視角</button>
+                  </div>
+
+                  <div class="dock-btn-group" role="group" aria-label="3D 場景光影氛圍">
+                    <button type="button" class="dock-btn dock-btn-sm js-3d-env is-active" data-env="museum" data-i18n="studioEnvMuseum">展廳光影</button>
+                    <button type="button" class="dock-btn dock-btn-sm js-3d-env" data-env="volcanic" data-i18n="studioEnvVolcanic">火山熔岩</button>
+                    <button type="button" class="dock-btn dock-btn-sm js-3d-env" data-env="abyss" data-i18n="studioEnvAbyss">深海極夜</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Comparative Morphology Section -->
+      <section id="comparison" class="section-block section-alt">
+        <div class="container">
+          <div class="section-header-row">
+            <div>
+              <p class="section-index" data-i18n="sec3Idx">03. 跨物種形態對比</p>
+              <h2 class="section-title" data-i18n="sec3Title">體型與構造比較實驗室</h2>
+            </div>
+            <p class="section-summary" data-i18n="sec3Summary">
               選取最多三種龍族進行體長、翼展、肢體結構與吐息性質的平行對照。
             </p>
           </div>
 
           <div class="comparison-controls">
             <div class="compare-slot-selectors" id="compare-slot-selectors"></div>
-            <button type="button" id="reset-compare-btn" class="text-action-btn">恢復預設對比組</button>
+            <button type="button" id="reset-compare-btn" class="text-action-btn" data-i18n="resetCompare">恢復預設對比組</button>
           </div>
 
           <div id="comparison-board" class="comparison-board"></div>
+        </div>
+      </section>
+
+      <!-- Interactive Dragon Riding & Carnivore Feeding Mode -->
+      <section id="dragon-arena" class="section-block">
+        <div class="container">
+          <div class="section-header-row">
+            <div>
+              <p class="section-index" data-i18n="sec4Idx">04. 御龍騎乘與肉食生態互動場</p>
+              <h2 class="section-title" data-i18n="sec4Title">肉食獵食與跨騎飛翔模擬</h2>
+            </div>
+            <p class="section-summary" data-i18n="sec4Summary">
+              選擇任意龍族作為座騎，投餵鮮肉補給體力與親密度，並切換至御龍騎乘模式操作高度、俯衝加速與龍息釋放。
+            </p>
+          </div>
+
+          <div class="arena-layout">
+            <!-- Left: Live Interactive Riding & Feeding Viewport -->
+            <div class="arena-viewport-card">
+              <div class="arena-stage" id="arena-stage" tabindex="0" aria-label="御龍騎乘與肉食餵食互動視窗">
+                <img
+                  id="arena-dragon-img"
+                  src="./images/eastern-lung/chinese-lung.jpg"
+                  alt="當前選取的龍族座騎實景"
+                  referrerpolicy="no-referrer"
+                  class="arena-dragon-img"
+                />
+                <canvas id="arena-fx-canvas" class="arena-fx-canvas" aria-hidden="true"></canvas>
+                <div class="arena-horizon-vignette" aria-hidden="true"></div>
+
+                <div class="arena-hud-top">
+                  <span id="arena-status-text">休憩待機中</span>
+                  <span aria-hidden="true">·</span>
+                  <span id="arena-mount-name">中華應龍／青龍</span>
+                </div>
+
+                <div class="arena-hud-bottom">
+                  <div class="arena-stat-pill">
+                    <span data-i18n="arenaStatSpeed">速度</span>
+                    <strong id="arena-speed-val" class="tabular-nums">0 km/h</strong>
+                  </div>
+                  <div class="arena-stat-pill">
+                    <span data-i18n="arenaStatAlt">高度／深度</span>
+                    <strong id="arena-alt-val" class="tabular-nums">0 m</strong>
+                  </div>
+                  <div class="arena-stat-pill">
+                    <span data-i18n="arenaStatStamina">飽食體力</span>
+                    <strong id="arena-stamina-val" class="tabular-nums">80%</strong>
+                  </div>
+                  <div class="arena-stat-pill">
+                    <span data-i18n="arenaStatBond">騎乘親密度</span>
+                    <strong id="arena-bond-val" class="tabular-nums">45%</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="arena-feedback-bar">
+                <p id="arena-event-log" class="arena-event-log">
+                  已就緒：可點擊右側「跨騎起飛」或選擇肉類獵物投餵。支援鍵盤 W A S D／方向鍵操作與空白鍵施放龍息。
+                </p>
+              </div>
+            </div>
+
+            <!-- Right: Mount Selector, Carnivore Feeding & Riding Controls -->
+            <div class="arena-controls-panel">
+              <div class="arena-control-block">
+                <label for="arena-mount-select" class="arena-block-title" data-i18n="arenaMountTitle">選擇座騎物種</label>
+                <select id="arena-mount-select" class="control-select arena-full-select"></select>
+                <p id="arena-diet-info" class="arena-diet-info"></p>
+
+                <div class="arena-meter-group">
+                  <div class="arena-meter-row">
+                    <span data-i18n="arenaStaminaLabel">飽食體力值</span>
+                    <span id="arena-stamina-bar-text" class="tabular-nums">80%</span>
+                  </div>
+                  <div class="bar-track">
+                    <div id="arena-stamina-bar" class="bar-fill" style="width: 80%"></div>
+                  </div>
+                </div>
+
+                <div class="arena-meter-group">
+                  <div class="arena-meter-row">
+                    <span data-i18n="arenaBondLabel">御龍默契親密度</span>
+                    <span id="arena-bond-bar-text" class="tabular-nums">45%</span>
+                  </div>
+                  <div class="bar-track">
+                    <div id="arena-bond-bar" class="bar-fill bar-fill-lapis" style="width: 45%"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="arena-control-block">
+                <h3 class="arena-block-title" data-i18n="arenaFeedTitle">肉食投餵與獵食模式</h3>
+                <div class="prey-selector-grid" role="radiogroup" aria-label="選擇肉食獵物">
+                  <button type="button" class="prey-btn is-active" data-prey="beef" aria-checked="true">鮮血野牛排</button>
+                  <button type="button" class="prey-btn" data-prey="goat" aria-checked="false">高山岩羊肉</button>
+                  <button type="button" class="prey-btn" data-prey="whale" aria-checked="false">深海巨鯨肉</button>
+                  <button type="button" class="prey-btn" data-prey="serpent" aria-checked="false">沼澤巨蟒餌</button>
+                </div>
+                <div class="arena-action-row">
+                  <button type="button" id="arena-feed-btn" class="btn-primary arena-grow-btn" data-i18n="arenaFeedBtn">
+                    投餵肉食獵物
+                  </button>
+                  <button type="button" id="arena-hunt-toggle" class="btn-secondary" aria-pressed="false">
+                    自動獵食：關閉
+                  </button>
+                </div>
+              </div>
+
+              <div class="arena-control-block">
+                <h3 class="arena-block-title" data-i18n="arenaRideTitle">御龍騎乘飛行操作</h3>
+                <div class="arena-action-row">
+                  <button type="button" id="arena-ride-toggle" class="btn-primary arena-grow-btn" aria-pressed="false">
+                    跨騎起飛
+                  </button>
+                  <button type="button" id="arena-breath-btn" class="btn-secondary" data-i18n="arenaBreathBtn">
+                    施放龍息
+                  </button>
+                </div>
+
+                <div class="flight-pad" role="group" aria-label="騎乘方向與高度控制">
+                  <button type="button" class="flight-key" data-cmd="up" data-i18n="cmdUp" title="爬升高度 (W / ↑)">爬升 ↑</button>
+                  <button type="button" class="flight-key" data-cmd="left" data-i18n="cmdLeft" title="左轉盤旋 (A / ←)">← 左旋</button>
+                  <button type="button" class="flight-key" data-cmd="boost" data-i18n="cmdBoost" title="衝刺加速 (Shift)">展翼衝刺</button>
+                  <button type="button" class="flight-key" data-cmd="right" data-i18n="cmdRight" title="右轉盤旋 (D / →)">右旋 →</button>
+                  <button type="button" class="flight-key" data-cmd="down" data-i18n="cmdDown" title="俯衝下降 (S / ↓)">俯衝 ↓</button>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -318,35 +588,35 @@
         <div class="container">
           <div class="colophon-grid">
             <div>
-              <p class="section-index">04. 靜態架構與部署配置</p>
-              <h2 class="section-title">純靜態單頁架構與 GitHub Pages 部署指南</h2>
-              <p class="colophon-lead">
+              <p class="section-index" data-i18n="sec5Idx">05. 靜態架構與部署配置</p>
+              <h2 class="section-title" data-i18n="sec5Title">純靜態單頁架構與 GitHub Pages 部署指南</h2>
+              <p class="colophon-lead" data-i18n="sec5Lead">
                 本資料庫完全以原生的 HTML5、CSS3 與 Vanilla JavaScript 建置，無需任何編譯步驟、Node 執行期或 TypeScript 轉譯。所有資源路徑均採用相對路徑設計，可直接託管於任何靜態伺服器或 GitHub Pages。
               </p>
             </div>
 
             <div class="colophon-steps">
-              <h3 class="colophon-subtitle">GitHub 分支部署步驟</h3>
+              <h3 class="colophon-subtitle" data-i18n="deploySubtitle">GitHub 分支部署步驟</h3>
               <ol class="deploy-list">
                 <li>
                   <span class="deploy-step-num tabular-nums">01</span>
                   <div>
-                    <strong>推送程式碼至 GitHub 儲存庫</strong>
-                    <p>確認根目錄包含 <code>index.html</code>、<code>css/</code>、<code>js/</code> 與整理完畢的 <code>images/</code> 分類資料夾。</p>
+                    <strong data-i18n="deploy1Title">推送程式碼至 GitHub 儲存庫</strong>
+                    <p data-i18n="deploy1Desc">確認根目錄包含 index.html、css/、js/ 與整理完畢的 images/ 分類資料夾。</p>
                   </div>
                 </li>
                 <li>
                   <span class="deploy-step-num tabular-nums">02</span>
                   <div>
-                    <strong>開啟儲存庫 Pages 設定</strong>
-                    <p>前往 GitHub Repository 的 <strong>Settings</strong> → 左側選單 <strong>Pages</strong>。</p>
+                    <strong data-i18n="deploy2Title">開啟儲存庫 Pages 設定</strong>
+                    <p data-i18n="deploy2Desc">前往 GitHub Repository 的 Settings → 左側選單 Pages。</p>
                   </div>
                 </li>
                 <li>
                   <span class="deploy-step-num tabular-nums">03</span>
                   <div>
-                    <strong>設定 Build and deployment 來源</strong>
-                    <p>在「建置與部署」（Build and deployment）→「來源」（Source）下拉選單選擇 <strong>「從分支部署」（Deploy from a branch）</strong>，分支選擇 <code>main</code> 與 <code>/ (root)</code> 後儲存即可發布。</p>
+                    <strong data-i18n="deploy3Title">設定 Build and deployment 來源</strong>
+                    <p data-i18n="deploy3Desc">在「建置與部署」（Build and deployment）→「來源」（Source）下拉選單選擇「從分支部署」（Deploy from a branch），分支選擇 main 與 / (root) 後儲存即可發布。</p>
                   </div>
                 </li>
               </ol>
@@ -358,12 +628,17 @@
 
     <footer class="site-footer">
       <div class="container footer-inner">
-        <p class="footer-brand">全球龍族博物圖鑑 · 靜態單頁資料庫</p>
-        <p class="footer-meta">
-          <span>純 HTML / CSS / JavaScript 建置</span>
+        <p class="footer-brand" data-i18n="footerBrand">全球龍族博物圖鑑 · 靜態單頁資料庫</p>
+        <div class="footer-meta">
+          <span data-i18n="footerMeta1">純 HTML / CSS / JavaScript 建置</span>
           <span aria-hidden="true">·</span>
-          <span>支援 GitHub Pages 從分支直接部署</span>
-        </p>
+          <span data-i18n="footerMeta2">支援 GitHub Pages 從分支直接部署</span>
+          <span aria-hidden="true">·</span>
+          <div class="lang-switch-group" role="group" aria-label="語言切換">
+            <button type="button" class="lang-btn js-lang-btn is-active" data-lang="zh">繁體中文</button>
+            <button type="button" class="lang-btn js-lang-btn" data-lang="vi">Tiếng Việt</button>
+          </div>
+        </div>
       </div>
     </footer>
 
@@ -384,6 +659,12 @@
             <span id="modal-category-name"></span>
           </div>
           <div class="modal-top-actions">
+            <button type="button" id="modal-3d-btn" class="btn-primary btn-compact" data-i18n="modal3dBtn">
+              3D 立體解剖
+            </button>
+            <button type="button" id="modal-ride-btn" class="btn-secondary btn-compact" data-i18n="modalRideBtn">
+              騎乘與餵食
+            </button>
             <button type="button" id="modal-bookmark-btn" class="btn-secondary btn-compact">
               收藏書籤
             </button>
@@ -401,7 +682,10 @@
             <div class="modal-plate-box" id="modal-plate-box"></div>
             <div class="modal-plate-toolbar">
               <span id="modal-folder-path" class="caption-path"></span>
-              <button type="button" id="modal-zoom-btn" class="text-action-btn">放大檢視圖版</button>
+              <div class="modal-plate-controls">
+                <button type="button" id="modal-live-btn" class="text-action-btn is-active" aria-pressed="true">動態景深：開啟</button>
+                <button type="button" id="modal-zoom-btn" class="text-action-btn">放大檢視實景</button>
+              </div>
             </div>
           </div>
 
@@ -413,7 +697,7 @@
             <dl id="modal-specs-dl" class="accession-dl"></dl>
 
             <div class="modal-essay-block">
-              <h3 class="essay-heading">自然史與神話學考據</h3>
+              <h3 class="essay-heading" data-i18n="modalEssayTitle">自然史與神話學考據</h3>
               <p id="modal-essay" class="essay-prose"></p>
               <p id="modal-citation" class="essay-citation"></p>
             </div>
@@ -421,8 +705,8 @@
         </div>
 
         <div class="modal-footer-nav">
-          <button type="button" id="modal-prev-btn" class="btn-secondary btn-compact">← 上一筆標本</button>
-          <button type="button" id="modal-next-btn" class="btn-secondary btn-compact">下一筆標本 →</button>
+          <button type="button" id="modal-prev-btn" class="btn-secondary btn-compact" data-i18n="modalPrev">← 上一筆標本</button>
+          <button type="button" id="modal-next-btn" class="btn-secondary btn-compact" data-i18n="modalNext">下一筆標本 →</button>
         </div>
       </div>
     </div>
