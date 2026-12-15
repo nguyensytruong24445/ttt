@@ -1,0 +1,6 @@
+{
+  "name": "全球龍族博物圖鑑",
+  "description": "使用純 HTML、CSS 與 JavaScript 建置的全球各類龍族形態學與比較神話學靜態單頁資料庫，圖片依分類資料夾整理並支援 GitHub Pages 從分支部署。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

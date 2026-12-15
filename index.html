@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>全球龍族博物圖鑑 · 比較神話與形態學資料庫</title>
+    <meta
+      name="description"
+      content="收錄全球六大分類資料夾、十二種代表性龍族的靜態單頁資料庫，涵蓋東方神龍、西方巨龍、雙足飛龍、海龍、羽蛇神與多頭龍之形態數據與文化考據。"
+    />
+    <meta property="og:title" content="全球龍族博物圖鑑 · 比較神話與形態學資料庫" />
+    <meta
+      property="og:description"
+      content="收錄全球六大分類資料夾、十二種代表性龍族的靜態單頁資料庫，純 HTML、CSS 與 JavaScript 建置。"
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+    <script defer src="./js/data.js"></script>
+    <script defer src="./js/app.js"></script>
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">跳至主要內容</a>
+
+    <!-- Top Navigation Bar (Strict 3-Zone Contract) -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand-wordmark">全球龍族博物圖鑑</a>
+
+        <nav class="primary-nav" aria-label="主導覽列">
+          <a href="#catalog" class="nav-link">物種圖鑑</a>
+          <a href="#taxonomy" class="nav-link">分類資料夾</a>
+          <a href="#comparison" class="nav-link">形態對比</a>
+          <a href="#archive-info" class="nav-link">部署說明</a>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" id="random-specimen-btn" class="btn-primary">
+            隨機調閱
+          </button>
+          <button
+            type="button"
+            id="mobile-menu-toggle"
+            class="mobile-menu-btn"
+            aria-expanded="false"
+            aria-controls="mobile-nav-drawer"
+            aria-label="開啟導覽選單"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-nav-drawer" class="mobile-nav-drawer" hidden>
+        <nav class="container mobile-nav-list" aria-label="行動版導覽列">
+          <a href="#catalog" class="mobile-nav-link">物種圖鑑</a>
+          <a href="#taxonomy" class="mobile-nav-link">分類資料夾</a>
+          <a href="#comparison" class="mobile-nav-link">形態對比</a>
+          <a href="#archive-info" class="mobile-nav-link">部署說明</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- Hero Exhibition Section -->
+      <section id="top" class="hero-section">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <p class="editorial-kicker">
+                <span>自然史比較神話學典藏</span>
+                <span aria-hidden="true">·</span>
+                <span>六大分類亞門</span>
+                <span aria-hidden="true">·</span>
+                <span>純靜態單頁檔案庫</span>
+              </p>
+              <h1 class="hero-title">全球龍族形態與神話學資料庫</h1>
+              <p class="hero-lead">
+                系統化收錄東亞、歐洲、北歐、中美洲與地中海流域的龍類標本檔案。從四足無翼的東方應龍到雙足飛龍與深海巨蟒，完整記錄其骨骼結構、棲息生態域、吐息機制與歷史文獻出處。
+              </p>
+              <div class="hero-cta-row">
+                <a href="#catalog" class="btn-primary">瀏覽全部館藏</a>
+                <a href="#taxonomy" class="btn-secondary">檢視圖片資料夾</a>
+              </div>
+            </div>
+
+            <figure class="hero-plate-frame">
+              <div class="hero-plate-image-wrap">
+                <img
+                  src="./images/eastern-lung/chinese-lung.jpg"
+                  alt="圖版 I：中華應龍與青龍於喀斯特雲霧峰林間盤旋的自然史手繪圖鑑"
+                  referrerpolicy="no-referrer"
+                  class="hero-plate-img"
+                />
+              </div>
+              <figcaption class="plate-caption">
+                <span>圖版 I · 中華應龍（Draco orientalis）</span>
+                <span class="caption-path">images/eastern-lung/chinese-lung.jpg</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- 4-Column Operational Utility Strip -->
+          <dl class="utility-ribbon" aria-label="資料庫館藏統計">
+            <div class="utility-cell">
+              <dt>收錄標本數</dt>
+              <dd class="tabular-nums" id="stat-total-species">12 種</dd>
+            </div>
+            <div class="utility-cell">
+              <dt>圖片分類資料夾</dt>
+              <dd class="tabular-nums">6 個資料夾</dd>
+            </div>
+            <div class="utility-cell">
+              <dt>涵蓋文化地理</dt>
+              <dd class="tabular-nums">5 大洲</dd>
+            </div>
+            <div class="utility-cell">
+              <dt>我的書籤收藏</dt>
+              <dd class="tabular-nums" id="stat-bookmark-count">0 筆</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- Main Database Catalog Section -->
+      <section id="catalog" class="section-block">
+        <div class="container">
+          <div class="section-header-row">
+            <div>
+              <p class="section-index">01. 物種典藏目錄</p>
+              <h2 class="section-title">全球龍族檢索系統</h2>
+            </div>
+            <p class="section-summary">
+              依亞門分類、肢體構造或關鍵字即時篩選館藏，點擊任一標本開啟完整考據檔案。
+            </p>
+          </div>
+
+          <!-- Search & Filter Controls -->
+          <div class="filter-panel" role="region" aria-label="檢索與篩選工具列">
+            <div class="filter-top-row">
+              <div class="search-field-wrap">
+                <label for="search-input" class="sr-only">搜尋龍族名稱、學名或文化地區</label>
+                <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+                <input
+                  type="search"
+                  id="search-input"
+                  class="search-input"
+                  placeholder="搜尋中文名稱、拉丁學名、起源文化或能力特徵…"
+                  autocomplete="off"
+                />
+              </div>
+
+              <div class="filter-selects">
+                <div class="select-group">
+                  <label for="anatomy-select" class="select-label">肢體構型</label>
+                  <select id="anatomy-select" class="control-select">
+                    <option value="all">全部構型</option>
+                    <option value="四足無翼">四足無翼</option>
+                    <option value="四足雙翼">四足雙翼</option>
+                    <option value="雙足雙翼">雙足雙翼</option>
+                    <option value="無足蛇形">無足蛇形</option>
+                    <option value="多頭雙足／四足">多頭型</option>
+                  </select>
+                </div>
+
+                <div class="select-group">
+                  <label for="sort-select" class="select-label">排序方式</label>
+                  <select id="sort-select" class="control-select">
+                    <option value="id-asc">編目編號（預設）</option>
+                    <option value="length-desc">體長規模（由大至小）</option>
+                    <option value="wingspan-desc">翼展寬度（由大至小）</option>
+                    <option value="era-asc">文獻紀年（由古至今）</option>
+                  </select>
+                </div>
+
+                <div class="view-toggle-group" role="group" aria-label="檢視模式切換">
+                  <button
+                    type="button"
+                    id="view-grid-btn"
+                    class="view-toggle-btn is-active"
+                    aria-pressed="true"
+                  >
+                    圖鑑格狀
+                  </button>
+                  <button
+                    type="button"
+                    id="view-table-btn"
+                    class="view-toggle-btn"
+                    aria-pressed="false"
+                  >
+                    標本索引表
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Category Segmented Tabs -->
+            <div class="category-bar" role="tablist" aria-label="龍族亞門分類篩選">
+              <button type="button" class="category-tab is-active" data-category="all" role="tab" aria-selected="true">
+                全部物種 (12)
+              </button>
+              <button type="button" class="category-tab" data-category="eastern-lung" role="tab" aria-selected="false">
+                東方神龍 (2)
+              </button>
+              <button type="button" class="category-tab" data-category="western-wyrm" role="tab" aria-selected="false">
+                西方巨龍 (3)
+              </button>
+              <button type="button" class="category-tab" data-category="wyvern" role="tab" aria-selected="false">
+                雙足飛龍 (2)
+              </button>
+              <button type="button" class="category-tab" data-category="sea-serpent" role="tab" aria-selected="false">
+                海龍與蛇龍 (2)
+              </button>
+              <button type="button" class="category-tab" data-category="feathered-serpent" role="tab" aria-selected="false">
+                羽蛇神龍 (1)
+              </button>
+              <button type="button" class="category-tab" data-category="hydra" role="tab" aria-selected="false">
+                多頭與無足巨蟒 (2)
+              </button>
+              <button type="button" class="category-tab" data-category="bookmarked" role="tab" aria-selected="false">
+                已收藏書籤 (<span id="tab-bookmark-count">0</span>)
+              </button>
+            </div>
+
+            <div class="results-meta-bar">
+              <span id="results-count-text" class="tabular-nums">顯示 12 / 12 筆館藏檔案</span>
+              <button type="button" id="reset-filters-btn" class="text-action-btn" hidden>
+                重設所有篩選條件
+              </button>
+            </div>
+          </div>
+
+          <!-- Grid View Container -->
+          <div id="catalog-grid" class="catalog-grid" aria-live="polite"></div>
+
+          <!-- Table View Container -->
+          <div id="catalog-table-wrap" class="catalog-table-wrap" hidden>
+            <table class="catalog-table">
+              <thead>
+                <tr>
+                  <th scope="col">館藏編號</th>
+                  <th scope="col">物種名稱與學名</th>
+                  <th scope="col">分類資料夾</th>
+                  <th scope="col">起源地區</th>
+                  <th scope="col">肢體構型</th>
+                  <th scope="col" class="num-col">平均體長</th>
+                  <th scope="col" class="num-col">首見紀年</th>
+                  <th scope="col">操作</th>
+                </tr>
+              </thead>
+              <tbody id="catalog-table-body"></tbody>
+            </table>
+          </div>
+
+          <!-- Empty State -->
+          <div id="empty-state" class="empty-state" hidden>
+            <p class="empty-title">查無符合條件的龍族標本</p>
+            <p class="empty-desc">請嘗試調整關鍵字、切換亞門分類標籤，或重設篩選條件以檢視完整館藏。</p>
+            <button type="button" id="empty-reset-btn" class="btn-secondary">顯示全部物種</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Taxonomy & Image Folder Structure Section -->
+      <section id="taxonomy" class="section-block section-alt">
+        <div class="container">
+          <div class="section-header-row">
+            <div>
+              <p class="section-index">02. 圖像資料夾架構與分類學</p>
+              <h2 class="section-title">分類資料夾索引</h2>
+            </div>
+            <p class="section-summary">
+              所有蒐集與繪製的龍類圖版皆依形態亞門整理至獨立本地資料夾，點擊分類卡片可直接篩選對應物種。
+            </p>
+          </div>
+
+          <div id="taxonomy-folder-grid" class="taxonomy-folder-grid"></div>
+        </div>
+      </section>
+
+      <!-- Comparative Morphology Section -->
+      <section id="comparison" class="section-block">
+        <div class="container">
+          <div class="section-header-row">
+            <div>
+              <p class="section-index">03. 跨物種形態對比</p>
+              <h2 class="section-title">體型與構造比較實驗室</h2>
+            </div>
+            <p class="section-summary">
+              選取最多三種龍族進行體長、翼展、肢體結構與吐息性質的平行對照。
+            </p>
+          </div>
+
+          <div class="comparison-controls">
+            <div class="compare-slot-selectors" id="compare-slot-selectors"></div>
+            <button type="button" id="reset-compare-btn" class="text-action-btn">恢復預設對比組</button>
+          </div>
+
+          <div id="comparison-board" class="comparison-board"></div>
+        </div>
+      </section>
+
+      <!-- GitHub Pages Static Deployment Colophon -->
+      <section id="archive-info" class="section-block section-alt">
+        <div class="container">
+          <div class="colophon-grid">
+            <div>
+              <p class="section-index">04. 靜態架構與部署配置</p>
+              <h2 class="section-title">純靜態單頁架構與 GitHub Pages 部署指南</h2>
+              <p class="colophon-lead">
+                本資料庫完全以原生的 HTML5、CSS3 與 Vanilla JavaScript 建置，無需任何編譯步驟、Node 執行期或 TypeScript 轉譯。所有資源路徑均採用相對路徑設計，可直接託管於任何靜態伺服器或 GitHub Pages。
+              </p>
+            </div>
+
+            <div class="colophon-steps">
+              <h3 class="colophon-subtitle">GitHub 分支部署步驟</h3>
+              <ol class="deploy-list">
+                <li>
+                  <span class="deploy-step-num tabular-nums">01</span>
+                  <div>
+                    <strong>推送程式碼至 GitHub 儲存庫</strong>
+                    <p>確認根目錄包含 <code>index.html</code>、<code>css/</code>、<code>js/</code> 與整理完畢的 <code>images/</code> 分類資料夾。</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="deploy-step-num tabular-nums">02</span>
+                  <div>
+                    <strong>開啟儲存庫 Pages 設定</strong>
+                    <p>前往 GitHub Repository 的 <strong>Settings</strong> → 左側選單 <strong>Pages</strong>。</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="deploy-step-num tabular-nums">03</span>
+                  <div>
+                    <strong>設定 Build and deployment 來源</strong>
+                    <p>在「建置與部署」（Build and deployment）→「來源」（Source）下拉選單選擇 <strong>「從分支部署」（Deploy from a branch）</strong>，分支選擇 <code>main</code> 與 <code>/ (root)</code> 後儲存即可發布。</p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="footer-brand">全球龍族博物圖鑑 · 靜態單頁資料庫</p>
+        <p class="footer-meta">
+          <span>純 HTML / CSS / JavaScript 建置</span>
+          <span aria-hidden="true">·</span>
+          <span>支援 GitHub Pages 從分支直接部署</span>
+        </p>
+      </div>
+    </footer>
+
+    <!-- Specimen Dossier Modal (Hash-routed SPA Detail View) -->
+    <div
+      id="specimen-modal"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      hidden
+    >
+      <div class="modal-dialog">
+        <div class="modal-topbar">
+          <div class="modal-accession-line">
+            <span id="modal-accession" class="tabular-nums"></span>
+            <span aria-hidden="true">·</span>
+            <span id="modal-category-name"></span>
+          </div>
+          <div class="modal-top-actions">
+            <button type="button" id="modal-bookmark-btn" class="btn-secondary btn-compact">
+              收藏書籤
+            </button>
+            <button type="button" id="modal-compare-btn" class="btn-secondary btn-compact">
+              加入對比
+            </button>
+            <button type="button" id="modal-close-btn" class="modal-close-btn" aria-label="關閉檔案視窗">
+              ✕
+            </button>
+          </div>
+        </div>
+
+        <div class="modal-body" id="modal-body-content">
+          <div class="modal-visual-col">
+            <div class="modal-plate-box" id="modal-plate-box"></div>
+            <div class="modal-plate-toolbar">
+              <span id="modal-folder-path" class="caption-path"></span>
+              <button type="button" id="modal-zoom-btn" class="text-action-btn">放大檢視圖版</button>
+            </div>
+          </div>
+
+          <div class="modal-info-col">
+            <h2 id="modal-title" class="modal-title"></h2>
+            <p id="modal-latin" class="modal-latin"></p>
+            <p id="modal-aliases" class="modal-aliases"></p>
+
+            <dl id="modal-specs-dl" class="accession-dl"></dl>
+
+            <div class="modal-essay-block">
+              <h3 class="essay-heading">自然史與神話學考據</h3>
+              <p id="modal-essay" class="essay-prose"></p>
+              <p id="modal-citation" class="essay-citation"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer-nav">
+          <button type="button" id="modal-prev-btn" class="btn-secondary btn-compact">← 上一筆標本</button>
+          <button type="button" id="modal-next-btn" class="btn-secondary btn-compact">下一筆標本 →</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
